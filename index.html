@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2B211D">
+  <meta name="description" content="跟著銀漸層阿泥師傅，玩窯變收藏、彩繪素胚，認識苗栗公館五穀文化村。">
+  <title>苗栗公館五穀文化村｜阿泥師傅的深夜陶藝工坊</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/kiln-gacha.js" defer></script>
+  <script src="js/pottery-canvas.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="回到首頁"><span class="brand-mark">陶</span><span>阿泥師傅的深夜陶藝工坊<small>WUGUU POTTERY NIGHT</small></span></a>
+  <button class="menu-toggle" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+  <nav class="main-nav" aria-label="主要導覽">
+    <a href="#kiln">窯變盲盒</a><a href="#paint">素胚畫板</a><a href="#visit">新手指南</a><a href="#story">工坊故事</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A LITTLE CLAY, A LITTLE MAGIC</p>
+    <h1>入窯一色，<br><em>出窯萬彩！</em></h1>
+    <h2>跟著銀漸層阿泥師傅玩轉五穀文化村</h2>
+    <p class="hero-desc">專為第一次接觸陶藝的新手打造，先玩窯變盲盒、親手畫素胚，再帶著好奇心出發。</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#kiln">拉開窯門開盲盒 <span>↗</span></a><a class="btn btn-ghost" href="#paint">親手畫一顆素胚 <span>✎</span></a></div>
+    <p class="hero-note">✦ 不需要陶藝經驗，今晚從好奇心開始。</p>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <img src="images/hero-cat.png" alt="銀漸層阿泥師傅捏陶" class="hero-cat interactive-cat" tabindex="0" role="button" aria-label="點擊阿泥師傅聽陶藝冷知識">
+    <div class="speech-bubble" id="cat-bubble" aria-live="polite">喵！新手也能玩陶，先從摸摸陶土開始吧。</div>
+    <span class="hero-stamp">GONGGUAN<br>1985 — NOW</span>
+  </div>
+  <div class="hero-bottom"><span>苗栗・公館</span><span>泥土的溫度，窯火的故事</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+
+<section class="section kiln-section" id="kiln">
+  <div class="section-heading">
+    <p class="eyebrow">01 / THE KILN SURPRISE</p><h2>互動遊戲 1：<em>窯變開盲盒</em></h2>
+    <p>窯火裡藏著什麼驚喜？拉開窯門，看看阿泥師傅今天替你燒出了哪件小作品。</p>
+  </div>
+  <div class="kiln-layout">
+    <div class="kiln-stage">
+      <div class="stage-label"><span class="live-dot"></span> 深夜窯場・燒製中</div>
+      <div class="flame-glow" id="flame-glow"></div>
+      <img id="kiln-image" src="images/kiln-closed.png" alt="復古紅磚柴窯（關閉）">
+      <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn btn-primary kiln-button" id="draw-pottery">拉開窯門燒窯 <span>🔥</span></button>
+      <p class="stage-hint" id="kiln-status" aria-live="polite">窯門緊閉，等待下一件小小奇蹟。</p>
+    </div>
+    <div class="result-panel" aria-live="polite">
+      <p class="eyebrow">YOUR KILN TREASURE</p>
+      <div class="result-art placeholder-art" id="result-art"><span>?</span><small>等待窯火揭曉</small></div>
+      <div class="result-info"><span class="rarity" id="result-rarity">尚未出窯</span><h3 id="result-name">今晚會遇見哪件陶器？</h3><p id="result-desc">每次開窯都會隨機遇見一款陶器，收藏進度會保存在這台裝置裡。</p><blockquote id="master-comment">「耐心一點，泥土會用自己的方式回答你。」<b>— 阿泥師傅</b></blockquote></div>
+    </div>
+  </div>
+  <div class="collection">
+    <div class="collection-head"><div><p class="eyebrow">YOUR POTTERY BOOK</p><h3>我收集到的圖鑑 <span id="collection-count">（0 / 6）</span></h3></div><span class="collection-tip">收集紀錄只存在目前瀏覽器</span></div>
+    <div class="collection-grid" id="collection-grid">
+      <div class="collection-card locked"><span>?</span><small>尚未發現</small></div><div class="collection-card locked"><span>?</span><small>尚未發現</small></div><div class="collection-card locked"><span>?</span><small>尚未發現</small></div><div class="collection-card locked"><span>?</span><small>尚未發現</small></div><div class="collection-card locked"><span>?</span><small>尚未發現</small></div><div class="collection-card locked"><span>?</span><small>尚未發現</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section paint-section" id="paint">
+  <div class="section-heading">
+    <p class="eyebrow">02 / YOUR FIRST POTTERY</p><h2>阿泥師傅的<em>彩繪素胚小畫板</em></h2>
+    <p>先選一個喜歡的素胚，再用釉色畫出自己的想像。這裡是數位練習，不需要擔心畫錯。</p>
+  </div>
+  <div class="paint-workspace">
+    <aside class="paint-tools">
+      <div class="tool-group"><h3>① 選擇素胚造型</h3><div class="shape-options"><button class="shape-btn active" data-shape="pumpkin">南瓜夜燈</button><button class="shape-btn" data-shape="mug">卡布奇諾馬克杯</button></div></div>
+      <div class="tool-group"><h3>② 挑選窯燒釉色</h3><div class="swatches">
+        <button class="swatch active" data-color="#B85D3B" style="--swatch:#B85D3B" aria-label="公館紅泥橘"></button>
+        <button class="swatch" data-color="#5B7A6D" style="--swatch:#5B7A6D" aria-label="青瓷綠"></button>
+        <button class="swatch" data-color="#D49A3A" style="--swatch:#D49A3A" aria-label="琥珀黃"></button>
+        <button class="swatch" data-color="#3B556E" style="--swatch:#3B556E" aria-label="窯燒靛藍"></button>
+        <button class="swatch" data-color="#3A2D27" style="--swatch:#3A2D27" aria-label="炭黑勾線"></button>
+      </div><div class="swatch-label" id="swatch-label">公館紅泥橘 · #B85D3B</div></div>
+      <div class="tool-group"><h3>③ 調整筆刷</h3><label class="range-label" for="brush-size">筆刷粗細 <output id="brush-size-value">8 px</output></label><input type="range" id="brush-size" min="2" max="30" value="8"></div>
+      <div class="tool-actions"><button class="btn btn-soft" id="eraser">橡皮擦</button><button class="btn btn-soft" id="clear-canvas">清除重畫</button><button class="btn btn-primary download-btn" id="download-png">下載我的素胚設計（PNG） ↓</button></div>
+      <p class="tool-tip">小提醒：在素胚範圍內按住滑鼠或手指，就能開始彩繪。</p>
+    </aside>
+    <div class="canvas-area">
+      <div class="canvas-topline"><span>MY LITTLE POTTERY</span><span>✦ DIGITAL PRACTICE ✦</span></div>
+      <div class="canvas-wrap"><canvas id="pottery-canvas" width="900" height="700" aria-label="素胚彩繪畫板，可使用滑鼠或觸控繪畫"></canvas></div>
+      <div class="canvas-caption"><span>素胚練習中</span><span>你的創意沒有標準答案。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section visit-section" id="visit">
+  <div class="section-heading">
+    <p class="eyebrow">03 / FIRST-TIMER GUIDE</p><h2>給新手的<em>五穀文化村快懂指南</em></h2>
+    <p>第一次走進陶藝工坊，不用急著成為專家。先認識幾個基本概念，就能看懂陶器的誕生。</p>
+  </div>
+  <div class="guide-grid">
+    <article class="guide-card"><span class="guide-number">01</span><div class="guide-icon">👐</div><h3>陶藝新手 3 分鐘快懂</h3><p><b>塑形：</b>把陶土揉軟、排出多餘空氣，再用手捏、拉坯或模具做出形狀。</p><p><b>乾燥：</b>讓作品慢慢乾燥，避免水分太多影響後續燒製。</p><p><b>上釉與燒成：</b>依作品需求施釉，再經窯燒，讓陶土變得堅硬，也可能產生不同色澤。</p></article>
+    <article class="guide-card"><span class="guide-number">02</span><div class="guide-icon">🏺</div><h3>陶器、瓷器差在哪？</h3><p>兩者的原料、燒成溫度與吸水率等特性不同。一般來說，陶器質地較厚實、常帶有溫潤感；瓷器通常較細緻、緻密，敲擊聲也較清亮。</p><p class="mini-note">阿泥師傅說：不是誰比較厲害，而是適合不同的用途與風格。</p></article>
+    <article class="guide-card"><span class="guide-number">03</span><div class="guide-icon">🔥</div><h3>窯燒為什麼會有驚喜？</h3><p>溫度、氣氛、釉料配方與窯內位置等因素，都可能影響作品最後的顏色與表面效果。柴燒時，灰燼也可能落在作品上，形成自然變化。</p><p class="mini-note">所以每件作品，都有一點獨一無二的窯火痕跡。</p></article>
+  </div>
+  <div class="first-visit-note"><div class="note-icon">✦</div><div><h3>第一次參觀，可以這樣開始</h3><p>先看展示作品與製作流程，再依現場開放項目詢問導覽或體驗。活動內容、費用與開放時間可能調整，出發前請以園區公告為準。</p><a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener">前往五穀文化村官方網站 ↗</a></div></div>
+</section>
+
+<section class="story-section" id="story">
+  <div class="story-inner"><p class="eyebrow">A STORY FROM GONGGUAN</p><h2>從一座窯，<br><em>走進一座文化村。</em></h2><p>五穀文化村的前身為功薰窯業。1985 年，陶藝工坊在苗栗公館起步；一路發展後，於 2000 年轉型為陶瓷觀光工廠，讓陶瓷製作、藝術展示與地方文化有了更多交流的空間。</p><p>這裡的故事不只關於陶器，也關於一群人如何把對工藝的喜愛，留在土地上，繼續分享給下一位好奇的訪客。</p><div class="timeline"><div><b>1985</b><span>功薰窯業起步</span></div><div><b>2000</b><span>轉型五穀文化村</span></div><div><b>NOW</b><span>讓更多人認識陶藝</span></div></div><small>歷史背景參考五穀文化村官方網站及交通部觀光署公開資料；阿泥師傅與互動遊戲為本網站原創導覽設定。</small></div>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-brand">阿泥師傅的深夜陶藝工坊</div><p>一捧土、一點想像，做出自己的小小作品。</p><div class="footer-links"><a href="#top">回到首頁 ↑</a><a href="https://www.wuguu.com.tw/" target="_blank" rel="noopener">五穀文化村官方網站 ↗</a></div><small>本網站為非官方導覽概念作品，非五穀文化村官方網站。陶器盲盒內容為互動示意，非實際販售或保證品項。</small></footer>
+</body></html>
